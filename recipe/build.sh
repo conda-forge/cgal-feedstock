@@ -24,5 +24,6 @@ if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" ]]; then
 fi
 
 cd ..
-CGAL_PYTHON_MODULE_VERSION="${PKG_VERSION}" \
-    python setup.py dist_info --output-dir "${SP_DIR}"
+# setup.py now needs skbuild-conan; write the metadata from pyproject.toml instead.
+python -c "import setuptools; setuptools.setup(version='${PKG_VERSION}', packages=['CGAL'], package_dir={'CGAL': 'SWIG_CGAL/files'})" \
+    dist_info --output-dir "${SP_DIR}"

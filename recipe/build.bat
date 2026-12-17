@@ -24,6 +24,6 @@ ctest --output-on-failure
 if errorlevel 1 exit 1
 
 cd ..
-set "CGAL_PYTHON_MODULE_VERSION=%PKG_VERSION%"
-"%PYTHON%" setup.py dist_info --output-dir "%SP_DIR%"
+:: setup.py now needs skbuild-conan; write the metadata from pyproject.toml instead.
+"%PYTHON%" -c "import setuptools; setuptools.setup(version='%PKG_VERSION%', packages=['CGAL'], package_dir={'CGAL': 'SWIG_CGAL/files'})" dist_info --output-dir "%SP_DIR%"
 if errorlevel 1 exit 1
