@@ -5,7 +5,7 @@
 schema_version: 1
 
 context:
-  version: "6.2.1.post202612141730"
+  version: "6.2.1.post202612162330"
   base_version: ${{ (version | split(".") | list)[:-1] | join(".") if (version | split(".") | list | length) > 3 else version }}
   cgal_cpp_version: "6.2"
 
@@ -15,7 +15,7 @@ package:
 
 source:
   url: https://github.com/CGAL/cgal-swig-bindings/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 168daae4de685ea280069077ae8367eb69d4495435386e3ec5cd296ba1f2bb70
+  sha256: 7e10673c06548716cdbee50c086da9832d7e571e6ea172195bc20e52ea062fc0
 
 build:
   # Cross-compiling free-threaded CPython (cp314t) to linux-aarch64 / linux-ppc64le
@@ -24,7 +24,7 @@ build:
   # bindings, and the emulated `import CGAL` test then fails. Skip only those two
   # cross free-threaded combinations; native linux-64 cp314t and every GIL-enabled
   # build (including aarch64/ppc64le) are retained.
-  number: 0
+  number: 1
   skip: is_freethreading and (aarch64 or ppc64le)
 
 requirements:
