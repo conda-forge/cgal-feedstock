@@ -44,8 +44,9 @@ requirements:
       then: make
     - if: win
       then: ninja
-    # https://github.com/conda-forge/cgal-feedstock/pull/75#issuecomment-1305660884
-    - swig <4.1
+    # The bindings need SWIG >= 4.5 to compile Polygon_mesh_processing (see their
+    # pyproject.toml).
+    - swig >=4.5
   host:
     - cgal-cpp ${{ cgal_cpp_version }}.*
     - eigen
